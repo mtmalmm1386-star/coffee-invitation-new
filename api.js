@@ -14,7 +14,23 @@ async function sendAnswer(decision) {
     body: JSON.stringify({ decision })
   });
 
-  const result = await response.json();
+  const responseText = await response.text();
+
+  if (!responseText.trim()) {
+    throw new Error(
+      "سرور پاسخ خالی برگرداند. وضعیت HTTP: " + response.status
+    );
+  }
+
+  let result;
+
+  try {
+    result = JSON.parse(responseText);
+  } catch {
+    throw new Error(
+      "پاسخ سرور JSON نیست: " + responseText.slice(0, 250)
+    );
+  }
 
   if (!response.ok || !result.ok) {
     throw new Error(result.error || "ثبت پاسخ ناموفق بود.");
