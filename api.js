@@ -1,5 +1,5 @@
 
-const API_URL = "https://coffee-invitation-new.just-for-us.workers.dev/";
+const API_URL = "https://coffee-invitation-new.just-for-us.workers.dev/api/answer";
 
 async function sendAnswer(decision) {
   if (!["accepted", "declined"].includes(decision)) {
@@ -17,9 +17,7 @@ async function sendAnswer(decision) {
   const responseText = await response.text();
 
   if (!responseText.trim()) {
-    throw new Error(
-      "سرور پاسخ خالی برگرداند. وضعیت HTTP: " + response.status
-    );
+    throw new Error("پاسخ سرور خالی است. HTTP: " + response.status);
   }
 
   let result;
@@ -27,9 +25,7 @@ async function sendAnswer(decision) {
   try {
     result = JSON.parse(responseText);
   } catch {
-    throw new Error(
-      "پاسخ سرور JSON نیست: " + responseText.slice(0, 250)
-    );
+    throw new Error("پاسخ سرور JSON نیست: " + responseText.slice(0, 200));
   }
 
   if (!response.ok || !result.ok) {
