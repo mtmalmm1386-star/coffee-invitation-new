@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>یک دعوت دوست‌داشتنی ☕❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: "Vazirmatn", sans-serif;
+      background:
+        radial-gradient(circle at top right, #54305d, transparent 40%),
+        radial-gradient(circle at bottom left, #332c60, transparent 40%),
+        linear-gradient(135deg, #100e20, #211329, #11172b);
+      color: white;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      padding: 38px 27px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 25px;
+      background: rgba(255,255,255,.09);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.3);
+    }
+
+    .emoji {
+      font-size: 58px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 25px;
+      line-height: 1.9;
+      margin: 0 0 18px;
+    }
+
+    p {
+      font-size: 17px;
+      line-height: 2.2;
+      color: #f1e8f5;
+      margin: 0 0 27px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    button {
+      border: none;
+      border-radius: 15px;
+      padding: 16px 15px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s, opacity .2s;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+    }
+
+    .yes {
+      color: white;
+      background: linear-gradient(135deg, #ff6b9d, #d83c80);
+      box-shadow: 0 8px 25px rgba(216,60,128,.25);
+    }
+
+    .no {
+      color: #fff;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .status {
+      margin-top: 18px;
+      font-size: 13px;
+      color: #ffd4e5;
+      min-height: 25px;
+    }
+
+    @media (max-width: 400px) {
+      .card {
+        padding: 30px 19px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      p {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+
+    <section id="question">
+      <div class="emoji">☕🌹</div>
+
+      <h1>یه دعوت کوچیک و دوست‌داشتنی...</h1>
+
+      <p>
+        بالاخره بعد از همه اتفاقات این هفته،
+        فردا می‌تونم به یه قهوه ساده و یه پیاده‌روی
+        دونفره توی پارک ملت دعوتت کنم؟
+        یا هنوز هم افتخار همراهیت نصیبم نمی‌شه؟ 🥹
+      </p>
+
+      <div class="buttons">
+        <button class="yes" onclick="showResult('accepted')">
+          آره، بریم؛ این قهوه رو دیگه از دست ندیم! ☕❤️
+        </button>
+
+        <button class="no" onclick="showResult('declined')">
+          نه؛ فعلاً قصد این کار رو ندارم. 🌷
+        </button>
+      </div>
+    </section>
+
+    <section id="accepted" class="hidden">
+      <div class="emoji">🥹❤️</div>
+
+      <h1>وای که چقدر خوشحال شدم!</h1>
+
+      <p>
+        چه خبر خوبی! پس قرارمون پابرجاست؛
+        یه قهوه خوشمزه و یه پیاده‌روی قشنگ
+        توی پارک ملت.
+        منتظر یه فردای دوست‌داشتنی‌ام! ☕🌹
+      </p>
+    </section>
+
+    <section id="declined" class="hidden">
+      <div class="emoji">🌷❤️</div>
+
+      <h1>ممنون که صادقانه گفتی</h1>
+
+      <p>
+        اشکالی نداره، به تصمیمت احترام می‌ذارم.
+        امیدوارم روزهای خوبی پیش روت باشه
+        و ممنونم که نظرت رو باهام در میون گذاشتی.
+      </p>
+    </section>
+
+    <div id="status" class="status"></div>
+
+  </main>
+
+  <script>
+    function showResult(answer) {
+      document.getElementById("question").classList.add("hidden");
+      document.getElementById(answer).classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
