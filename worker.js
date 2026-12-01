@@ -1,4 +1,6 @@
 
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbykCmqgPfFF0F2vEmZt5HLQm29AltBgs67tvq4FKtbPq_lEmTBKnPUZf4xyy_kbEC8xtg/exec";
+
 export default {
   async fetch(request) {
     const corsHeaders = {
@@ -46,17 +48,54 @@ export default {
       if (!["accepted", "declined"].includes(decision)) {
         return new Response(JSON.stringify({
           ok: false,
-          error: "Invalid decision"
+          error: "پاسخ نامعتبر است."
         }), {
           status: 400,
           headers
         });
       }
 
+      const googleResponse = await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        redirect: "follow",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          decision: decision
+        })
+      });
+
+      const responseText = await googleResponse.text();
+
+      let result;
+
+      try {
+        result = JSON.parse(responseText);
+      } catch {
+        return new Response(JSON.stringify({
+          ok: false,
+          error: "پاسخ Google Apps Script معتبر نیست.",
+          details: responseText.slice(0, 500)
+        }), {
+          status: 502,
+          headers
+        });
+      }
+
+      if (!googleResponse.ok || !result.ok) {
+        return new Response(JSON.stringify({
+          ok: false,
+          error: result.error || "ثبت پاسخ در Google Sheets ناموفق بود."
+        }), {
+          status: 502,
+          headers
+        });
+      }
+
       return new Response(JSON.stringify({
         ok: true,
-        decision,
-        message: "پاسخ دریافت شد ❤️"
+        message: "پاسخ با موفقیت در Google Sheets ثبت شد ❤️"
       }), {
         status: 200,
         headers
@@ -65,9 +104,10 @@ export default {
     } catch (error) {
       return new Response(JSON.stringify({
         ok: false,
-        error: "Invalid request"
+        error: "خطای ارتباط با Google Sheets: " +
+          (error.message || "خطای نامشخص")
       }), {
-        status: 400,
+        status: 500,
         headers
       });
     }
