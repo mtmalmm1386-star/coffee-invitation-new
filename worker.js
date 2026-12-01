@@ -9,7 +9,7 @@ export default {
       "Access-Control-Allow-Headers": "Content-Type"
     };
 
-    const headers = {
+    const jsonHeaders = {
       ...corsHeaders,
       "Content-Type": "application/json; charset=UTF-8"
     };
@@ -21,13 +21,25 @@ export default {
       });
     }
 
+    const url = new URL(request.url);
+
+    if (url.pathname !== "/" && url.pathname !== "/api/answer") {
+      return new Response(JSON.stringify({
+        ok: false,
+        error: "مسیر درخواست معتبر نیست."
+      }), {
+        status: 404,
+        headers: jsonHeaders
+      });
+    }
+
     if (request.method === "GET") {
       return new Response(JSON.stringify({
         ok: true,
         message: "Coffee Invitation API is running ❤️"
       }), {
         status: 200,
-        headers
+        headers: jsonHeaders
       });
     }
 
@@ -37,7 +49,7 @@ export default {
         error: "Method not allowed"
       }), {
         status: 405,
-        headers
+        headers: jsonHeaders
       });
     }
 
@@ -51,7 +63,7 @@ export default {
           error: "پاسخ نامعتبر است."
         }), {
           status: 400,
-          headers
+          headers: jsonHeaders
         });
       }
 
@@ -76,39 +88,40 @@ export default {
         return new Response(JSON.stringify({
           ok: false,
           error: "پاسخ Google Apps Script معتبر نیست.",
-          details: responseText.slice(0, 500)
+          details: responseText.slice(0, 300)
         }), {
           status: 502,
-          headers
+          headers: jsonHeaders
         });
       }
 
       if (!googleResponse.ok || !result.ok) {
         return new Response(JSON.stringify({
           ok: false,
-          error: result.error || "ثبت پاسخ در Google Sheets ناموفق بود."
+          error: result.error || "ثبت پاسخ در گوگل‌شیت ناموفق بود."
         }), {
           status: 502,
-          headers
+          headers: jsonHeaders
         });
       }
 
       return new Response(JSON.stringify({
         ok: true,
+        decision: decision,
         message: "پاسخ با موفقیت در Google Sheets ثبت شد ❤️"
       }), {
         status: 200,
-        headers
+        headers: jsonHeaders
       });
 
     } catch (error) {
       return new Response(JSON.stringify({
         ok: false,
-        error: "خطای ارتباط با Google Sheets: " +
+        error: "خطا در ارتباط با Google Sheets: " +
           (error.message || "خطای نامشخص")
       }), {
         status: 500,
-        headers
+        headers: jsonHeaders
       });
     }
   }
