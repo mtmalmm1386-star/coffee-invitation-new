@@ -11,9 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -42,10 +40,7 @@
       box-shadow: 0 20px 60px rgba(0,0,0,.3);
     }
 
-    .emoji {
-      font-size: 58px;
-      margin-bottom: 18px;
-    }
+    .emoji { font-size: 58px; margin-bottom: 18px; }
 
     h1 {
       font-size: 25px;
@@ -77,8 +72,12 @@
       transition: transform .2s, opacity .2s;
     }
 
-    button:hover {
-      transform: translateY(-3px);
+    button:hover { transform: translateY(-3px); }
+
+    button:disabled {
+      opacity: .55;
+      cursor: wait;
+      transform: none;
     }
 
     .yes {
@@ -93,29 +92,20 @@
       border: 1px solid rgba(255,255,255,.2);
     }
 
-    .hidden {
-      display: none;
-    }
+    .hidden { display: none; }
 
     .status {
       margin-top: 18px;
       font-size: 13px;
       color: #ffd4e5;
       min-height: 25px;
+      overflow-wrap: anywhere;
     }
 
     @media (max-width: 400px) {
-      .card {
-        padding: 30px 19px;
-      }
-
-      h1 {
-        font-size: 22px;
-      }
-
-      p {
-        font-size: 15px;
-      }
+      .card { padding: 30px 19px; }
+      h1 { font-size: 22px; }
+      p { font-size: 15px; }
     }
   </style>
 </head>
@@ -136,11 +126,11 @@
       </p>
 
       <div class="buttons">
-        <button class="yes" onclick="showResult('accepted')">
+        <button class="yes" id="yesButton" onclick="showResult('accepted')">
           آره، بریم؛ این قهوه رو دیگه از دست ندیم! ☕❤️
         </button>
 
-        <button class="no" onclick="showResult('declined')">
+        <button class="no" id="noButton" onclick="showResult('declined')">
           نه؛ فعلاً قصد این کار رو ندارم. 🌷
         </button>
       </div>
@@ -148,9 +138,7 @@
 
     <section id="accepted" class="hidden">
       <div class="emoji">🥹❤️</div>
-
       <h1>وای که چقدر خوشحال شدم!</h1>
-
       <p>
         چه خبر خوبی! پس قرارمون پابرجاست؛
         یه قهوه خوشمزه و یه پیاده‌روی قشنگ
@@ -161,9 +149,7 @@
 
     <section id="declined" class="hidden">
       <div class="emoji">🌷❤️</div>
-
       <h1>ممنون که صادقانه گفتی</h1>
-
       <p>
         اشکالی نداره، به تصمیمت احترام می‌ذارم.
         امیدوارم روزهای خوبی پیش روت باشه
@@ -172,13 +158,54 @@
     </section>
 
     <div id="status" class="status"></div>
-
   </main>
 
   <script>
-    function showResult(answer) {
-      document.getElementById("question").classList.add("hidden");
-      document.getElementById(answer).classList.remove("hidden");
+    const API_URL = "https://coffee-invitation-new.just-for-us.workers.dev/";
+
+    let sending = false;
+
+    async function showResult(answer) {
+      if (sending) return;
+
+      sending = true;
+
+      const yesButton = document.getElementById("yesButton");
+      const noButton = document.getElementById("noButton");
+      const status = document.getElementById("status");
+
+      yesButton.disabled = true;
+      noButton.disabled = true;
+      status.textContent = "در حال ثبت پاسخ... ❤️";
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            decision: answer
+          })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.ok) {
+          throw new Error(result.error || "ثبت پاسخ ناموفق بود.");
+        }
+
+        document.getElementById("question").classList.add("hidden");
+        document.getElementById(answer).classList.remove("hidden");
+        status.textContent = "";
+
+      } catch (error) {
+        status.textContent = "خطای ثبت: " + error.message;
+
+        yesButton.disabled = false;
+        noButton.disabled = false;
+        sending = false;
+      }
     }
   </script>
 </body>
