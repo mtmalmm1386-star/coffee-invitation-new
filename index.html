@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -19,77 +19,104 @@
       margin: 0;
       min-height: 100vh;
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       padding: 24px;
-      font-family: 'Vazirmatn', sans-serif;
-      color: white;
+      font-family: "Vazirmatn", sans-serif;
+      color: #fff;
       background:
-        radial-gradient(circle at top right, #59304f, transparent 45%),
-        linear-gradient(135deg, #100e20, #24152d, #101323);
+        radial-gradient(circle at 20% 20%, #49304e 0, transparent 35%),
+        radial-gradient(circle at 85% 80%, #38263f 0, transparent 35%),
+        linear-gradient(135deg, #100e1c, #211426, #15101f);
     }
 
     .card {
       width: 100%;
       max-width: 520px;
-      padding: 38px 26px;
+      padding: 38px 28px;
       text-align: center;
-      border: 1px solid rgba(255,255,255,.15);
-      border-radius: 25px;
-      background: rgba(255,255,255,.09);
-      backdrop-filter: blur(15px);
-      box-shadow: 0 20px 60px rgba(0,0,0,.3);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 26px;
+      background: rgba(255,255,255,0.075);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      animation: appear 0.7s ease;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .emoji {
-      font-size: 48px;
-      margin-bottom: 18px;
+      font-size: 42px;
+      margin-bottom: 16px;
     }
 
     h1 {
-      font-size: 23px;
-      line-height: 2;
-      margin: 0 0 28px;
-      font-weight: 600;
+      font-size: 27px;
+      line-height: 1.8;
+      margin: 0 0 12px;
+      color: #ffd6e7;
     }
 
-    .btn {
-      display: block;
+    h2 {
+      font-size: 21px;
+      color: #ffb8d2;
+      margin: 8px 0 18px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 2.3;
+      color: #f4eaf1;
+      margin: 0 0 26px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-top: 24px;
+    }
+
+    button {
       width: 100%;
-      padding: 15px 12px;
-      margin-top: 15px;
       border: none;
-      border-radius: 14px;
+      border-radius: 15px;
+      padding: 15px 18px;
       font-family: inherit;
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: .2s;
+      transition: transform 0.2s, opacity 0.2s;
     }
 
-    .btn:disabled {
-      opacity: .5;
-      cursor: not-allowed;
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+      transform: none;
     }
 
     .yes {
-      color: white;
-      background: linear-gradient(135deg, #e84d91, #bd397d);
+      color: #421b31;
+      background: linear-gradient(135deg, #ffc6dc, #f49abd);
     }
 
     .no {
       color: #fff;
-      background: rgba(255,255,255,.13);
-      border: 1px solid rgba(255,255,255,.2);
-    }
-
-    .btn:not(:disabled):hover {
-      transform: translateY(-2px);
-    }
-
-    .message {
-      font-size: 18px;
-      line-height: 2.2;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
     }
 
     .hidden {
@@ -97,11 +124,29 @@
     }
 
     #status {
-      min-height: 28px;
-      margin-top: 18px;
+      min-height: 26px;
+      margin-top: 16px;
+      color: #ffd1e2;
       font-size: 13px;
-      color: #ffd2e5;
-      overflow-wrap: anywhere;
+      line-height: 1.9;
+    }
+
+    .result-text {
+      margin-top: 16px;
+    }
+
+    @media (max-width: 420px) {
+      .card {
+        padding: 30px 20px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      p {
+        font-size: 15px;
+      }
     }
   </style>
 </head>
@@ -110,37 +155,55 @@
 
   <main class="card">
 
+    <!-- صفحه اول -->
     <section id="question">
       <div class="emoji">☕🌹</div>
 
-      <h1>
-        بالاخره بعد از همه اتفاقات این هفته، فردا می‌تونم به یه قهوه ساده و یه پیاده‌روی دونفره توی پارک ملت دعوتت کنم؟ یا هنوز هم افتخار همراهیت نصیبم نمی‌شه؟ 🥹
-      </h1>
+      <h1>یک دعوت ساده به قهوه</h1>
 
-      <button class="btn yes" id="yesButton" onclick="showResult('accepted')">
-        آره، بریم؛ این قهوه رو دیگه از دست ندیم! ☕❤️
-      </button>
+      <h2>یه پیشنهاد دارم!</h2>
 
-      <button class="btn no" id="noButton" onclick="showResult('declined')">
-        نه؛ فعلاً قصد این کار رو ندارم. 🌷
-      </button>
+      <p>
+        نظرت چیه امروز با هم بریم یه قهوه بخوریم و یه پیاده‌روی دونفره توی پارک ملت داشته باشیم؟
+        فکر کنم بعد از این همه مشغله، یه عصر خوب و گپ زدن بد نباشه! ☕❤️
+      </p>
 
-      <div id="status"></div>
+      <div class="buttons">
+        <button class="yes" onclick="showResult('accepted')">
+          آره، بریم؛ این قهوه رو دیگه از دست ندیم! ☕❤️
+        </button>
+
+        <button class="no" onclick="showResult('declined')">
+          نه؛ فعلاً قصد این کار رو ندارم. 🌷
+        </button>
+      </div>
     </section>
 
+    <!-- پاسخ مثبت -->
     <section id="accepted" class="hidden">
-      <div class="emoji">🥹❤️</div>
-      <h1 class="message">
-        وای که چقدر خوشحال شدم! چه خبر خوبی! پس قرارمون پابرجاست؛ یه قهوه خوشمزه و یه پیاده‌روی قشنگ توی پارک ملت. منتظر یه فردای دوست‌داشتنی‌ام! ☕🌹
-      </h1>
+      <div class="emoji">🥹☕❤️</div>
+
+      <h1>وای که چقدر خوشحال شدم!</h1>
+
+      <p class="result-text">
+        چه خبر خوبی! پس قرارمون پابرجاست؛ یه قهوه خوشمزه و یه پیاده‌روی قشنگ توی پارک ملت.
+        منتظر یه فردای دوست‌داشتنی‌ام! ☕🌹
+      </p>
     </section>
 
+    <!-- پاسخ منفی -->
     <section id="declined" class="hidden">
-      <div class="emoji">🌷</div>
-      <h1 class="message">
-        ممنون که صادقانه گفتی ❤️ اشکالی نداره، به تصمیمت احترام می‌ذارم. امیدوارم روزهای خوبی پیش روت باشه و ممنونم که نظرت رو باهام در میون گذاشتی.
-      </h1>
+      <div class="emoji">🌷❤️</div>
+
+      <h1>ممنون که صادقانه گفتی</h1>
+
+      <p class="result-text">
+        اشکالی نداره، به تصمیمت احترام می‌ذارم.
+        امیدوارم روزهای خوبی پیش روت باشه و ممنونم که نظرت رو باهام در میون گذاشتی.
+      </p>
     </section>
+
+    <div id="status" aria-live="polite"></div>
 
   </main>
 
@@ -154,13 +217,14 @@
 
       sending = true;
 
-      const yesButton = document.getElementById("yesButton");
-      const noButton = document.getElementById("noButton");
+      const buttons = document.querySelectorAll("button");
       const status = document.getElementById("status");
 
-      yesButton.disabled = true;
-      noButton.disabled = true;
-      status.textContent = "در حال ثبت پاسخ... ❤️";
+      buttons.forEach(button => {
+        button.disabled = true;
+      });
+
+      status.textContent = "دارم پاسخت رو ثبت می‌کنم... ❤️";
 
       try {
         await sendAnswer(answer);
@@ -168,10 +232,17 @@
         document.getElementById("question").classList.add("hidden");
         document.getElementById(answer).classList.remove("hidden");
 
+        status.textContent = "";
+
       } catch (error) {
-        status.textContent = "خطای ثبت: " + error.message;
-        yesButton.disabled = false;
-        noButton.disabled = false;
+        status.textContent =
+          "ثبت پاسخ انجام نشد: " + error.message +
+          " لطفاً دوباره تلاش کن.";
+
+        buttons.forEach(button => {
+          button.disabled = false;
+        });
+
         sending = false;
       }
     }
